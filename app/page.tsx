@@ -1,13 +1,8 @@
-'use client';
-import type { Metadata } from 'next';
-import { useState, useEffect, useRef, useCallback } from 'react';
-
-
 import Link from 'next/link';
-import { SERVICES, JOURNEY_STEPS } from '@/data/services';
+import { JOURNEY_STEPS } from '@/data/services';
 import { INSIGHTS } from '@/data/insights';
 import CTABanner from '@/components/ui/CTABanner';
-import DisciplineVisual from '@/components/ui/DisciplineVisual';
+import TransformationEngine from '@/components/ui/TransformationEngine';
 
 const JOURNEY_DESC: Record<string, string> = {
   Understand: 'Deep discovery across business, data, and people to find the highest-leverage opportunities.',
@@ -34,96 +29,7 @@ const STATS = [
   { v: '24', suffix: 'h', l: 'Average first response time' },
 ];
 
-const TAB_SCROLL_STEP = 680; // px of scroll per discipline
-
 export default function Home() {
-  const [tab, setTab] = useState(0);
-  const svc = SERVICES[tab];
-  const N = SERVICES.length;
-
-  const pinRef = useRef<HTMLElement>(null);
-  const spacerRef = useRef<HTMLDivElement>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const stRef = useRef<any>(null);
-  const suppressRef = useRef(false); // true while a direct tab click is repositioning scroll
-
-  // Pin the section and drive the active discipline from scroll progress.
-  useEffect(() => {
-    let killed = false;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let mmCtx: any;
-
-    (async () => {
-      const { gsap } = await import('gsap');
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-      gsap.registerPlugin(ScrollTrigger);
-      if (killed || !pinRef.current) return;
-
-      mmCtx = gsap.matchMedia();
-
-      mmCtx.add('(min-width: 821px)', () => {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduced) return;
-
-        const st = ScrollTrigger.create({
-          trigger: pinRef.current!,
-          // React-owned spacer: prevents GSAP from re-parenting the section,
-          // which corrupts React's DOM and crashes route navigation.
-          pinSpacer: spacerRef.current!,
-          start: 'top 72px', // below fixed navbar
-          end: () => `+=${(N - 1) * TAB_SCROLL_STEP}`,
-          pin: true,
-          anticipatePin: 1,
-          snap: {
-            snapTo: 1 / (N - 1),
-            duration: { min: 0.25, max: 0.6 },
-            delay: 0.05,
-            ease: 'power2.out',
-          },
-          onUpdate: self => {
-            if (suppressRef.current) return; // direct click in progress
-            const idx = Math.min(N - 1, Math.round(self.progress * (N - 1)));
-            setTab(t => (t === idx ? t : idx));
-          },
-        });
-
-        stRef.current = st;
-
-        return () => {
-          stRef.current = null;
-        };
-      });
-
-      ScrollTrigger.refresh();
-    })();
-
-    return () => {
-      killed = true;
-      if (mmCtx) {
-        mmCtx.revert();
-      }
-      stRef.current = null;
-    };
-  }, [N]);
-
-  // Tab click: jump scroll position to that discipline inside the pinned range,
-  // keeping scroll state and tab state in sync. Falls back to plain setTab.
-  const goToTab = useCallback((i: number) => {
-    const st = stRef.current;
-    if (st) {
-      suppressRef.current = true;
-      setTab(i);
-      // While the section is pinned, an instant scroll jump within the pin range
-      // is visually static — only the panel animates. This is what makes the
-      // transition go straight to the target tab without flipping through others.
-      const y = st.start + (i / (N - 1)) * (st.end - st.start);
-      window.scrollTo({ top: Math.round(y) + 2, behavior: 'auto' });
-      window.setTimeout(() => { suppressRef.current = false; }, 250);
-    } else {
-      setTab(i);
-    }
-  }, [N]);
-
   return (
     <>
       {/* ===== HERO ===== */}
@@ -150,63 +56,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== SERVICE TABS ===== */}
-      <div ref={spacerRef}>
-        <section className="sec sec-rule-top" ref={pinRef}>
-          <div className="container">
-            <div className="sec-head reveal">
-              <div className="eyebrow">What we do</div>
-              <h2 className="display-lg">One studio.<br /><span className="display-it">Seven disciplines.</span></h2>
-              <p className="body-md">Everything an intelligent business needs — strategy, product, design, AI, engineering, implementation, and operations — delivered by one team.</p>
-            </div>
-
-            <div className="tabs-rail reveal" role="tablist" aria-label="Services">
-              {SERVICES.map((s, i) => (
-                <button
-                  key={s.num}
-                  role="tab"
-                  aria-selected={tab === i}
-                  className={`tab-btn ${tab === i ? 'active' : ''}`}
-                  onClick={() => goToTab(i)}
-                >
-                  {s.title}
-                </button>
-              ))}
-            </div>
-
-            {/* SEO: Visually hidden list of all services for crawlers */}
-            <div className="sr-only">
-              <h2>All Service Disciplines</h2>
-              <ul>
-                {SERVICES.map(s => (
-                  <li key={s.num}>
-                    <h3>{s.title}</h3>
-                    <p>{s.desc}</p>
-                    <a href="/services">See all services in {s.title}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="tab-panel reveal" role="tabpanel">
-              <div key={svc.num} className="tab-content-anim">
-                <div className="eyebrow plain" style={{ marginBottom: 16 }}>Discipline {svc.num} — of 07</div>
-                <h3 className="display-md" style={{ marginBottom: 16 }}>{svc.title}</h3>
-                <p className="body-md" style={{ marginBottom: 24 }}>{svc.desc}</p>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 30 }}>
-                  {svc.chips.map(c => <span key={c} className="chip">{c}</span>)}
-                </div>
-                <Link href="/services" className="tlink">See all services <span aria-hidden="true">→</span></Link>
-              </div>
-              <div className="tab-visual" aria-hidden="true">
-                <div key={svc.num} className="dv-wrap">
-                  <DisciplineVisual num={svc.num} />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </div>
+      {/* ===== TRANSFORMATION ENGINE ===== */}
+      <TransformationEngine />
 
       {/* ===== DARK PANEL — WHY VYUHON ===== */}
       <section className="sec-tight">
