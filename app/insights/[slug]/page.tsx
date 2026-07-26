@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let publishedTime = '';
   try {
     publishedTime = new Date(insight.date).toISOString();
-  } catch (e) {
+  } catch {
     // fallback if date parsing fails
   }
 
@@ -56,7 +56,7 @@ export default async function InsightDetailPage({ params }: Props) {
   let publishedTime = '';
   try {
     publishedTime = new Date(insight.date).toISOString();
-  } catch (e) {
+  } catch {
     // fallback if date parsing fails
   }
 

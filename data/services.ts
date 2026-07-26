@@ -149,13 +149,4 @@ export const SERVICES: Service[] = [
 
 export const JOURNEY_STEPS = ["Understand","Discover","Strategize","Design","Build","Implement","Adopt","Optimize","Scale"];
 
-export const PILLARS = [
-  { num:"01", title:"Strategy & Advisory", sub:"AI, Digital Transformation, Consulting" },
-  { num:"02", title:"Product & Innovation", sub:"Discovery, Roadmaps, MVPs" },
-  { num:"03", title:"Experience Design", sub:"UX Research, UI/UX, Design Systems" },
-  { num:"04", title:"AI & Data", sub:"Agents, GenAI, Automation, LLMs" },
-  { num:"05", title:"Engineering", sub:"Full-Stack, Mobile, Cloud, DevOps" },
-  { num:"06", title:"Enterprise Implementation", sub:"Deployment, Integration, Migration, Adoption" },
-  { num:"07", title:"Managed Services", sub:"Support, Monitoring, Optimisation" },
-];
 

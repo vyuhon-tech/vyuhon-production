@@ -19,7 +19,7 @@ export default function NotFound() {
           Page not found.
         </h1>
         <p className="body-md" style={{ margin: '20px auto 40px' }}>
-          The page you are looking for doesn't exist or has been moved.
+          The page you are looking for doesn&apos;t exist or has been moved.
         </p>
         <Link href="/" className="btn btn-ink">
           Return to homepage

@@ -52,8 +52,6 @@ const DISCIPLINE_THEMES: Record<string, { accent: string; glow: string; border: 
   '07': { accent: '#10B981', glow: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.4)' },
 };
 
-const TAB_SCROLL_STEP = 550; // px per discipline scroll step
-
 export default function TransformationEngine() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [selectedChip, setSelectedChip] = useState<string | null>(null);
@@ -158,7 +156,7 @@ export default function TransformationEngine() {
             {/* Left / Primary HUD Info */}
             <div className="te-stage-content">
               <div className="te-stage-eyebrow te-stagger-1">
-                <span className="te-stage-num">STAGE {currentSvc.num} // 07</span>
+                <span className="te-stage-num">STAGE {currentSvc.num} {'//'} 07</span>
                 <span className="te-stage-divider" />
                 <span className="te-stage-tag">ACTIVE ENGINE MODULE</span>
               </div>

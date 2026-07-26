@@ -58,7 +58,7 @@ export default function InsightsClient({ insights }: { insights: Insight[] }) {
 
       {/* ── Card Grid ─────────────────────────────────────────────── */}
       <div className="insights-grid" ref={gridRef}>
-        {paged.map((ins, i) => (
+        {paged.map((ins) => (
           <Link
             key={ins.slug}
             href={`/insights/${ins.slug}`}
