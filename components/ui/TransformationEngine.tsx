@@ -142,7 +142,6 @@ export default function TransformationEngine() {
 
           {/* Holographic Interactive HUD Canvas Stage */}
           <div
-            key={currentSvc.num}
             id={`te-panel-${currentSvc.num}`}
             role="tabpanel"
             aria-labelledby={`te-tab-${currentSvc.num}`}
@@ -154,7 +153,7 @@ export default function TransformationEngine() {
             } as React.CSSProperties}
           >
             {/* Left / Primary HUD Info */}
-            <div className="te-stage-content">
+            <div key={`content-${currentSvc.num}`} className="te-stage-content">
               <div className="te-stage-eyebrow te-stagger-1">
                 <span className="te-stage-num">STAGE {currentSvc.num} {'//'} 07</span>
                 <span className="te-stage-divider" />
@@ -216,7 +215,7 @@ export default function TransformationEngine() {
             </div>
 
             {/* Right / Visual Stage */}
-            <div className="te-stage-visual-wrap te-stagger-visual">
+            <div key={`visual-${currentSvc.num}`} className="te-stage-visual-wrap te-stagger-visual">
               <div className="te-visual-card">
                 <div className="te-visual-header">
                   <div className="te-window-dots">
