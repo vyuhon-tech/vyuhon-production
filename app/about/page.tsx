@@ -64,22 +64,64 @@ export default function AboutPage() {
 
       <section className="sec">
         <div className="container">
-          <div className="sec-head reveal">
-            <div className="eyebrow">What we are</div>
-            <h2 className="display-lg">An AI-first business transformation partner</h2>
-            <p className="body-lg">
-              Vyuhon helps organisations solve complex business challenges through consulting,
-              product strategy, design, engineering, AI, enterprise implementation, and managed
-              services — all under one roof, delivered by one team.
-            </p>
-            <p className="body-md">
-              We are not a software development company or a traditional IT services provider.
-              We partner with organisations to imagine, design, build, implement, operate, and
-              continuously optimise intelligent businesses. Our promise:{' '}
-              <strong style={{ color: 'var(--ink)' }}>From Strategy to Scale. One Trusted Partner.</strong>
-            </p>
-            <div style={{ marginTop: 28 }}>
-              <Link href="/services" className="btn btn-ink">Our services</Link>
+          <div className="grid-2" style={{ alignItems: 'flex-start', gap: 56, marginBottom: 56 }}>
+            <div className="reveal">
+              <div className="eyebrow">What we are</div>
+              <h2 className="display-lg" style={{ marginBottom: 20 }}>An AI-first business transformation partner</h2>
+              <p className="body-lg" style={{ marginBottom: 16 }}>
+                Vyuhon helps organisations solve complex business challenges through consulting,
+                product strategy, design, engineering, AI, enterprise implementation, and managed
+                services — all under one roof, delivered by one team.
+              </p>
+              <p className="body-md" style={{ marginBottom: 28 }}>
+                We are not a software development company or a traditional IT services provider.
+                We partner with organisations to imagine, design, build, implement, operate, and
+                continuously optimise intelligent businesses. Our promise:{' '}
+                <strong style={{ color: 'var(--ink)' }}>From Strategy to Scale. One Trusted Partner.</strong>
+              </p>
+              <div>
+                <Link href="/services" className="btn btn-ink">Our services</Link>
+              </div>
+            </div>
+
+            <div className="reveal" style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+              <div className="card" style={{
+                padding: '24px',
+                width: '100%',
+                maxWidth: '380px',
+                background: 'var(--card)',
+                border: '1px solid var(--line)',
+                borderRadius: 'var(--r-lg)',
+                boxShadow: '0 20px 40px -15px rgba(20,19,26,0.08)'
+              }}>
+                <div style={{
+                  position: 'relative',
+                  width: '100%',
+                  aspectRatio: '3/4',
+                  borderRadius: 'var(--r-md)',
+                  overflow: 'hidden',
+                  marginBottom: '20px',
+                  border: '1px solid var(--line)'
+                }}>
+                  <img
+                    src="/images/founder.jpg"
+                    alt="Dinesh S Doddaga, Founder & CEO"
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover'
+                    }}
+                  />
+                </div>
+                <div style={{ textAlign: 'center' }}>
+                  <h4 style={{ fontFamily: 'var(--serif)', fontSize: '1.25rem', fontWeight: 500, color: 'var(--ink)', marginBottom: '4px' }}>
+                    Dinesh S Doddaga
+                  </h4>
+                  <p className="body-sm" style={{ color: 'var(--muted)', fontWeight: 500 }}>
+                    Founder & CEO
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
