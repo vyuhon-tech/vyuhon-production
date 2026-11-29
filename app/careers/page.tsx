@@ -24,14 +24,6 @@ const PERKS = [
 ];
 const PCOL: [string, string][] = [['#9775FF', '#29DCA4'], ['#FFB02E', '#9775FF'], ['#3B75FD', '#29DCA4'], ['#29DCA4', '#3B75FD'], ['#FF6A55', '#FFB02E'], ['#7B5CFF', '#3B75FD']];
 
-const ROLES = [
-  { t: 'Consultants', d: 'Strategy & Advisory' },
-  { t: 'Product Managers', d: 'Product & Innovation' },
-  { t: 'Product Designers', d: 'Experience Design' },
-  { t: 'AI Engineers', d: 'AI & Data' },
-  { t: 'Full-Stack Engineers', d: 'Engineering' },
-  { t: 'Implementation Specialists', d: 'Enterprise Implementation' },
-];
 
 export default function CareersPage() {
   return (
@@ -71,23 +63,21 @@ export default function CareersPage() {
         <div className="wrap">
           <div className="shead">
             <div className="shead-l">
-              <div className="eyebrow" style={{ ['--dot' as string]: '#29DCA4' }}>Open to</div>
-              <Split className="d-xl" lines={[["Who we're"], [{ text: 'looking for', className: 'muted-text' }]]} />
+              <div className="eyebrow" style={{ ['--dot' as string]: '#29DCA4' }}>Always open</div>
+              <Split className="d-xl" lines={[['No open roles'], [{ text: 'right now.', className: 'muted-text' }]]} />
             </div>
-            <p className="lead reveal" style={{ maxWidth: '38ch' }}>
-              We hire for judgment and craft. If your discipline is below and transformation is your interest, we&apos;d like to hear from you.
+            <p className="lead reveal" style={{ maxWidth: '42ch' }}>
+              We&apos;re not actively hiring at the moment — but we&apos;re always interested in exceptional people. If you believe in what we&apos;re building, introduce yourself anyway.
             </p>
           </div>
           <div className="roles">
-            {ROLES.map((r, k) => (
-              <a key={r.t} href={`mailto:hello@vyuhon.com?subject=${encodeURIComponent(`Careers — ${r.t}`)}`} className="role reveal" style={{ ['--d' as string]: `${k * 0.05}s` }}>
-                <span className="role-t">{r.t}</span>
-                <span className="role-m">
-                  <span>{r.d} · Remote</span>
-                  <span className="role-go"><ArrowUR /></span>
-                </span>
-              </a>
-            ))}
+            <a href="mailto:hello@vyuhon.com?subject=General%20Application%20%E2%80%94%20Vyuhon" className="role reveal">
+              <span className="role-t">Send a general application</span>
+              <span className="role-m">
+                <span>hello@vyuhon.com · Remote</span>
+                <span className="role-go"><ArrowUR /></span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
